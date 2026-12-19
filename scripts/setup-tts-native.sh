@@ -4,7 +4,9 @@ set -euo pipefail
 
 TTS_REPO="${TTS_REPO:-$HOME/TTS-Studio}"
 VENV="$TTS_REPO/.venv-native"
-DATA="${TTS_STUDIO_DATA:-/Volumes/hubdata/TTSStudio}"
+HUB_REPO="${HUB_REPO:-$HOME/macmini-hub}"
+DATA_ROOT="$(grep "^DATA_ROOT=" "$HUB_REPO/.env" 2>/dev/null | cut -d= -f2- || true)"
+DATA="${TTS_STUDIO_DATA:-${DATA_ROOT:-/Volumes/hubdata}/TTSStudio}"
 
 export PATH="$HOME/.local/bin:$PATH"
 command -v uv >/dev/null || { echo "cần uv: curl -LsSf https://astral.sh/uv/install.sh | sh"; exit 1; }
@@ -25,7 +27,7 @@ uv pip install --python "$VENV/bin/python" imageio-ffmpeg
 # thắng fallback imageio trong ffmpeg.py và có cả ffprobe (imageio không kèm).
 uv pip install --python "$VENV/bin/python" static-ffmpeg
 if [ ! -x "$DATA/bin/ffmpeg/ffprobe" ]; then
-  FF=$("$VENV/bin/python" -c 'import static_ffmpeg.run as r; print(" ".join(r.get_or_fetch_platform_executables_else_raise()))')
+  FF=$("$VENV/bin/python" -c 'import static_ffmpeg.run as r; print(" ".join(r.get_or_fetch_platform_executables_else_raise()))' | tail -1)
   mkdir -p "$DATA/bin/ffmpeg"
   cp $FF "$DATA/bin/ffmpeg/"
   chmod +x "$DATA/bin/ffmpeg/ffmpeg" "$DATA/bin/ffmpeg/ffprobe"

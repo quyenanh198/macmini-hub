@@ -1,7 +1,7 @@
 #!/bin/bash
-# Backup hằng đêm /Volumes/hubdata → iCloud Drive, MÃ HOÁ (aes-256, khoá nằm ngoài iCloud).
+# Backup hằng tuần (Chủ nhật 03:30) DATA_ROOT trong .env → iCloud Drive, MÃ HOÁ (aes-256, khoá nằm ngoài iCloud).
 # Khoá: ~/.config/lazybutts/backup.key — tự sinh lần đầu; LƯU BẢN SAO vào password manager,
-# mất khoá = mất backup. Giữ 14 bản .tar.gz.enc mới nhất.
+# mất khoá = mất backup. Giữ 8 bản (~2 tháng) .tar.gz.enc mới nhất.
 #
 # Khôi phục:
 #   openssl enc -d -aes-256-cbc -pbkdf2 -pass file:$HOME/.config/lazybutts/backup.key \
@@ -9,8 +9,9 @@
 set -euo pipefail
 export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
-SRC="/Volumes/hubdata"
 HUB_REPO="${HUB_REPO:-$HOME/macmini-hub}"
+SRC="$(grep "^DATA_ROOT=" "$HUB_REPO/.env" 2>/dev/null | cut -d= -f2- || true)"
+SRC="${SRC:-/Volumes/hubdata}"
 ICLOUD="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
 DEST_ROOT="${BACKUP_DEST:-$ICLOUD/Backups/hubdata}"
 [ -d "$ICLOUD" ] || DEST_ROOT="${BACKUP_DEST:-$HOME/Backups/hubdata}"
@@ -73,8 +74,8 @@ cp "$HUB_REPO/.env" "$STAGE/env" 2>>"$LOG" || true
 OUT="$DEST_ROOT/hubdata-$STAMP.tar.gz.enc"
 tar czf - -C "$STAGE" . | openssl enc -aes-256-cbc -pbkdf2 -salt -pass "file:$KEYFILE" -out "$OUT"
 
-# 5. Prune: giữ 14 bản mới nhất.
-ls -1 "$DEST_ROOT"/hubdata-*.tar.gz.enc 2>/dev/null | sort -r | tail -n +15 | while read -r old; do
+# 5. Prune: giữ 8 bản mới nhất (8 tuần).
+ls -1 "$DEST_ROOT"/hubdata-*.tar.gz.enc 2>/dev/null | sort -r | tail -n +9 | while read -r old; do
   rm -f "$old"; echo "pruned $old" >> "$LOG"
 done
 # Dọn snapshot dạng thư mục cũ (phiên bản script trước, không mã hoá).

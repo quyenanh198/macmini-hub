@@ -10,7 +10,7 @@
     <string>--port</string><string>8600</string>
   </array>
   <key>EnvironmentVariables</key><dict>
-    <key>TTS_STUDIO_DATA</key><string>/Volumes/hubdata/TTSStudio</string>
+    <key>TTS_STUDIO_DATA</key><string>__DATA__</string>
     <key>TTS_STUDIO_ALLOWED_HOSTS</key><string>*</string>
   </dict>
   <key>RunAtLoad</key><true/>

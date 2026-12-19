@@ -1,0 +1,5 @@
+# Tắt dozzle vì chưa có config/dozzle/users.yml.
+# Muốn bật lại: tạo users.yml rồi xoá file này, chạy docker compose up -d.
+services:
+  dozzle:
+    profiles: [disabled]

@@ -7,7 +7,7 @@
     <string>__REPO_DIR__/scripts/backup-hubdata.sh</string>
   </array>
   <key>StartCalendarInterval</key><dict>
-    <key>Hour</key><integer>3</integer><key>Minute</key><integer>30</integer>
+    <key>Weekday</key><integer>0</integer><key>Hour</key><integer>3</integer><key>Minute</key><integer>30</integer>
   </dict>
   <key>StandardOutPath</key><string>__HOME__/Library/Logs/hubdata-backup.log</string>
   <key>StandardErrorPath</key><string>__HOME__/Library/Logs/hubdata-backup.log</string>
