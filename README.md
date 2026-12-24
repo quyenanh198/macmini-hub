@@ -76,5 +76,6 @@ DNS trỏ về tunnel: gỡ route trong dashboard là địa chỉ đó quay v�
 - `chat.lazybutts.com`: tài khoản và tin nhắn nằm trên Cloudflare; đường dẫn của các game khác vẫn chuyển về Mac.
   Các game hỏi đăng nhập qua `CHAT_API_URL`.
 - `chat.lazybutts.com/farm`: ntvv, dữ liệu nằm trên Cloudflare, không đồng bộ với `${DATA_ROOT}/farm`.
+- `chat.lazybutts.com/mahjong`: VMahjong, chỉ có file tĩnh.
 
 Deploy từ repo của app (thư mục `cloud/`), không phải `scripts/deploy.sh`.
