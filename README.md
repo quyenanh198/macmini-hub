@@ -65,3 +65,15 @@ Chỉ Chat chạy 24/7. App mới theo pattern:
    trong `.github/workflows/build-images.yml`.
 5. Boot: `scripts/startup.sh` chỉ `create` (không start) profile apps —
    giữ nguyên, app mới tự offline sau reboot.
+
+## App chạy trên Cloudflare
+
+Ba địa chỉ sau là Worker của Cloudflare, vẫn chạy khi Mac tắt. Mỗi cái là một *route* đè lên bản ghi
+DNS trỏ về tunnel: gỡ route trong dashboard là địa chỉ đó quay về container trên Mac.
+
+- `musik.lazybutts.com`: chỉ nghe nhạc, đọc từ R2. Mac (`nhac.lazybutts.com`) là bản gốc và tự đẩy thay đổi lên.
+- `noto.lazybutts.com`: kho ghi chú nằm trên Cloudflare, không đồng bộ với `${DATA_ROOT}/noto`.
+- `chat.lazybutts.com`: tài khoản và tin nhắn nằm trên Cloudflare; đường dẫn của game vẫn chuyển về Mac.
+  Các game hỏi đăng nhập qua `CHAT_API_URL`.
+
+Deploy từ repo của app (thư mục `cloud/`), không phải `scripts/deploy.sh`.

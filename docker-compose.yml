@@ -112,7 +112,7 @@ services:
       - sablier.group=farm
     environment:
       TZ: ${TZ}
-      CHAT_API_URL: http://chat:8082
+      CHAT_API_URL: https://chat.lazybutts.com
       FARM_INTERNAL_SECRET: ${FARM_INTERNAL_SECRET:-}
     volumes:
       - ${DATA_ROOT:?DATA_ROOT must be set}/farm:/data
@@ -139,7 +139,7 @@ services:
       - sablier.group=garden
     environment:
       TZ: ${TZ}
-      CHAT_API_URL: http://chat:8082
+      CHAT_API_URL: https://chat.lazybutts.com
     volumes:
       - ${DATA_ROOT:?DATA_ROOT must be set}/garden:/data
     # Sablier đợi healthy mới thả request qua — thiếu nó, lúc vừa thức sẽ trả trang chờ.
@@ -167,7 +167,7 @@ services:
       - sablier.group=serpent
     environment:
       TZ: ${TZ}
-      CHAT_API_URL: http://chat:8082
+      CHAT_API_URL: https://chat.lazybutts.com
     volumes:
       - ${DATA_ROOT:?DATA_ROOT must be set}/serpent:/pb/pb_data
     healthcheck:
@@ -218,7 +218,7 @@ services:
       retries: 3
       start_period: 2s
 
-  # Musik — trình phát nhạc tự host, sống ở musik.lazybutts.com. Luôn chạy (không
+  # Musik — trình phát nhạc tự host, sống ở nhac.lazybutts.com. Luôn chạy (không
   # sablier): đang phát nhạc nền trên điện thoại mà container ngủ thì bài kế tiếp
   # phải chờ đánh thức và dễ đứt. Nhạc + musik.db nằm ở ${DATA_ROOT}/musik.
   musik:
@@ -229,6 +229,12 @@ services:
       TZ: ${TZ}
       # Nút "From AudioExtract" trong Musik kéo file đã tách về (nội bộ docker).
       AUDIOEXTRACT_URL: http://audioextract:3000
+      # Kho R2 của trang nghe nhạc musik.lazybutts.com (Cloudflare Worker, xem
+      # apps/musik/cloud). Để trống trong .env thì tắt đồng bộ.
+      R2_ENDPOINT: ${R2_ENDPOINT:-}
+      R2_BUCKET: ${R2_BUCKET:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
     volumes:
       - ${DATA_ROOT:?DATA_ROOT must be set}/musik:/data
     healthcheck:
@@ -286,7 +292,7 @@ services:
       # Hai đường vào: subdomain riêng, và /gunny/* trong Chat (mượn đăng nhập ở đó).
       ALLOWED_ORIGINS: https://gunny.lazybutts.com,https://chat.lazybutts.com
       # Gunny hỏi Chat "cookie lb_session này là ai" để khỏi bắt đặt tên lại.
-      CHAT_API_URL: http://chat:8082
+      CHAT_API_URL: https://chat.lazybutts.com
       # Caddy đã cắt /gunny trước khi vào container; biến này chỉ để cookie phiên của
       # Gunny bó trong /gunny, không đi kèm mọi request sang Chat.
       BASE_PATH: /gunny
@@ -335,7 +341,7 @@ services:
     environment:
       TZ: ${TZ}
       # Worms hỏi Chat "cookie lb_session này là ai" (GET /api/me), không có secret dùng chung.
-      CHAT_API_URL: http://chat:8082
+      CHAT_API_URL: https://chat.lazybutts.com
       # Trình duyệt chỉ được mở WebSocket từ trang của Chat; app native không gửi Origin.
       ALLOWED_ORIGINS: https://chat.lazybutts.com
       # GET /status?token=... để xem số phòng và kết nối; bỏ trống thì tắt.

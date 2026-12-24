@@ -103,8 +103,16 @@
     },
     {
       "name": "Musik",
-      "desc": "Self-hosted music player",
+      "desc": "Listen anywhere (Cloudflare)",
       "href": "https://musik.lazybutts.com/",
+      "icon": "music",
+      "tint": "purple",
+      "alert": false
+    },
+    {
+      "name": "Musik (Mac)",
+      "desc": "Add and edit music",
+      "href": "https://nhac.lazybutts.com/",
       "container": "macmini-hub-musik-1",
       "icon": "music",
       "tint": "purple",
